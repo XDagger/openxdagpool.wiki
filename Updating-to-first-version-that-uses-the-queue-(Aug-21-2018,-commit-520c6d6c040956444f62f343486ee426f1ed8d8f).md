@@ -22,6 +22,7 @@ Perform next steps in the openxdagpool folder as correct PHP fpm pool user:
 1) `git pull`
 2) `php artisan migrate`
 3) update your `.env` file, and set `QUEUE_DRIVER=database`
+4) run `php artisan cache:clear`
 
 Lastly, as root run: `supervisorctl reread`, `supervisorctl update`, `supervisorctl start laravel-worker:*`. See new readme section "Updates": https://github.com/XDagger/openxdagpool
 It describes generic update procedures for the pool website.
