@@ -23,7 +23,7 @@ Perform next steps in the openxdagpool folder as correct PHP fpm pool user:
 1) `git pull`
 2) `php artisan migrate`
 
-Lastly, as root run: `supervisorctl start laravel-worker:*`. See new readme section "Updates": https://github.com/XDagger/openxdagpool
+Lastly, as root run: `supervisorctl reread`, `supervisorctl update`, `supervisorctl start laravel-worker:*`. See new readme section "Updates": https://github.com/XDagger/openxdagpool
 It describes generic update procedures for the pool website.
 
 Done, should you have any questions, please contact me! :)
