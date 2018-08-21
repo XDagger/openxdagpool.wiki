@@ -1,9 +1,8 @@
 Miner offline, miner online, admin alerts and admin mass e-mails are now sent from queue. This update allows the CRON scripts and admin mass e-mail interface to run more quickly, even if the mail server is slow / has outage (e-mails will be retried in that case). Update as a whole improves mainly cron scripts performance (bringing more accurate statistics to the pool).
 
 To update:
-1) update your `.env` file, and set `QUEUE_DRIVER=database`
-2) as root, install supervisor: `apt-get install supervisor`
-3) execute as root, replacing the `user` with the same user the PHP FPM pool runs as:
+1) as root, install supervisor: `apt-get install supervisor`
+2) execute as root, replacing the `user` with the same user the PHP FPM pool runs as:
 ```
 cat << 'EOD' > /etc/supervisor/conf.d/laravel-worker.conf
 [program:laravel-worker]
@@ -22,6 +21,7 @@ If your installation folder differs, update `command` and `stdout_logfile` as we
 Perform next steps in the openxdagpool folder as correct PHP fpm pool user:
 1) `git pull`
 2) `php artisan migrate`
+3) update your `.env` file, and set `QUEUE_DRIVER=database`
 
 Lastly, as root run: `supervisorctl reread`, `supervisorctl update`, `supervisorctl start laravel-worker:*`. See new readme section "Updates": https://github.com/XDagger/openxdagpool
 It describes generic update procedures for the pool website.
